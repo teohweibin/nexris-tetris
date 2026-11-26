@@ -1,6 +1,6 @@
-# NEXRIS — Cyberpunk Tetris
+# NEXRIS — Cyberpunk Block Arena
 
-> A sleek, single-file cyberpunk block-puzzle game built with pure HTML, CSS, and the Web Audio API.
+> A sleek, single-file TETR.IO-inspired cyberpunk block-puzzle arena built with pure HTML, CSS, Canvas, and the Web Audio API.
 
 🎮 **Play it live:** [https://teohweibin.github.io/nexris-tetris/](https://teohweibin.github.io/nexris-tetris/)
 
@@ -8,111 +8,58 @@
 
 ## Features
 
-### 🎮 Core Gameplay
-- **Classic Tetris mechanics** — 10×20 board with all 7 standard tetrominoes (I, O, T, S, Z, J, L)
-- **7-bag randomizer** — pieces are drawn from a shuffled bag, ensuring fair distribution
-- **SRS-lite rotation** — wall-kick support (up to ±2 columns) for smooth piece rotation
-- **Ghost piece** — a translucent preview shows exactly where the current piece will land
-- **Hold piece** — swap the active piece into a hold slot and retrieve it later
+### 🕹️ Game Modes
+- **MARATHON** — Endless climb through 15 accelerating gravity levels. Chain T-Spins and Back-to-Backs for massive scores.
+- **40L SPRINT** — Clear 40 lines as fast as possible with millisecond timing, live PPS telemetry, and rank grading (`S+` to `C`).
+- **2M BLITZ** — Two-minute score attack with escalating level multipliers.
+- **ZEN** — Zero-pressure infinite practice mode with automatic board clearing if you stack to the top.
 
-### 📈 Progression
-- **10 speed levels** — the game accelerates every 10 lines cleared, from 800 ms/drop at level 1 down to 100 ms/drop at level 10
-- **Level progress bar** — a visual indicator shows how close you are to the next level
-- **High score persistence** — your personal best is saved in `localStorage` and displayed across sessions
+### ⚡ Modern Tetris Engine (SRS & Tuning)
+- **Full SRS Rotation & Wall Kicks** — Clockwise, counter-clockwise, and 180° rotations with official `I` and `JLSTZ` kick tables and 2 hidden buffer rows.
+- **T-Spin & All Clear Detection** — 3-corner T-Spin (Mini & Full) and Perfect Clear detection with dedicated callouts and bonuses.
+- **Back-to-Back (B2B) & Combo (REN) Chains** — 1.5× multiplier on consecutive difficult clears and escalating combo bonuses.
+- **500ms Lock Delay** — Standard lock delay (up to 15 move/rotate resets) with a live lock progress indicator under the board.
+- **5-Piece Next Queue & Hold** — Full 5-piece preview queue and swap-hold slot with lock state feedback.
+- **Custom Handling (DAS / ARR / SDF)** — Competitive tuning presets (*Standard*, *Competitive*, *Hyper 0 ARR*) and custom sliders persisted in `localStorage`.
 
-### 🎨 Visual Themes
-Switch between **5 colour themes** at any time using the theme buttons at the bottom of the screen:
+### 🏆 Gamification & Progression
+- **Player XP, Levels & Rank Tiers** — Earn XP every run and climb ranks from `D` through `S+`, `SS`, `U`, and `X`.
+- **Post-Run Breakdown** — Match summary with Performance Grade, New Personal Best badges, PPS, Max Combo, Max B2B, Tetrises, and T-Spins.
+- **12 Unlockable Badges** — Achievements such as *Spin Doctor*, *Overdrive*, *Chain Reaction*, *Clean Slate*, and *Cyber Runner* with live unlock toasts.
 
-| # | Theme      | Accent Colours         |
-|---|------------|------------------------|
-| 1 | Cyberpunk  | Cyan / Hot Pink        |
-| 2 | Retro      | Orange / Yellow        |
-| 3 | Ocean      | Light Blue / Deep Blue |
-| 4 | Synthwave  | Magenta / Purple       |
-| 5 | Matrix     | Bright Green / Dark Green |
-
-Your chosen theme is saved to `localStorage` and restored on your next visit.
-
-### ✨ Visual Effects
-- **Animated background grid** — a scrolling cyber-grid lines the background
-- **Neon glow rendering** — every piece is drawn with a matching colour glow using Canvas shadows
-- **Particle burst** — each cleared row explodes into glowing particles
-- **Screen flash** — the board flashes briefly on a line clear
-
-### 🔊 Sound Effects (Web Audio API)
-All sounds are synthesised in real-time — no audio files required:
-
-| Event         | Sound                                  |
-|---------------|----------------------------------------|
-| Piece locked  | Short square-wave thump                |
-| Line cleared  | Ascending 4-note sine chime            |
-| Game over     | Descending 4-note sawtooth dirge       |
-
-### ⏸ Pause & Resume
-- Press **ESC** to pause the game — an overlay appears showing *PAUSED*
-- Press **ESC** again or click the **RESUME** button to continue
+### ✨ Visual Juice & Audio
+- **TETR.IO-Style Board Juice** — Hard-drop laser trails, directional board impact nudges, stack danger warning pulse, floating score popups, and theme-matched line-clear particles.
+- **5 Color Themes** — Switch anytime in the top-right bar (*Cyberpunk*, *Retro*, *Ocean*, *Synthwave*, *Matrix*).
+- **Dynamic Web Audio Synth** — Real-time synthesized SFX with combo-pitched clear chimes, countdown beeps, mute toggle, and volume slider.
+- **Touch Controls** — Responsive on-screen touch pad on mobile and coarse-pointer devices.
 
 ---
 
 ## Controls
 
-| Key           | Action                      |
-|---------------|-----------------------------|
-| `←` / `→`    | Move piece left / right     |
-| `↑`           | Rotate piece clockwise      |
-| `↓`           | Soft drop (one row)         |
-| `Space`       | Hard drop (instant lock)    |
-| `Shift`       | Hold / swap piece           |
-| `Esc`         | Pause / Resume              |
-
----
-
-## Scoring
-
-Points are awarded per line-clear and scaled by the current level:
-
-| Lines Cleared | Points (× Level) |
-|---------------|-----------------|
-| 1             | 100             |
-| 2             | 300             |
-| 3             | 500             |
-| 4 (Tetris)    | 800             |
-
----
-
-## How to Play
-
-NEXRIS is a **zero-dependency, single-file web app**.
-
-1. Open `index.html` in any modern browser.
-2. Click **START GAME** (or press the button on the overlay).
-3. Clear lines, climb levels, and beat your high score!
-
-No installation, build step, or internet connection required (fonts load from Google Fonts if online).
+| Key | Action |
+|---|---|
+| `←` / `→` | Move left / right (with custom DAS/ARR) |
+| `↓` | Soft drop (custom SDF) |
+| `Space` | Hard drop (instant lock) |
+| `↑` / `X` | Rotate clockwise |
+| `Z` / `Ctrl` | Rotate counter-clockwise |
+| `A` | Rotate 180° |
+| `Shift` / `C` | Hold / swap piece |
+| `R` | Quick restart |
+| `Esc` / `P` | Pause / Resume |
 
 ---
 
 ## Tech Stack
 
-| Technology        | Usage                                     |
-|-------------------|-------------------------------------------|
-| HTML5 Canvas      | Board rendering, pieces, particles, previews |
-| CSS Variables     | Theme switching and neon glow palette     |
-| Web Audio API     | Procedural sound effects                  |
-| `localStorage`    | High score & theme persistence            |
-| Google Fonts      | *Orbitron* (headings) & *Rajdhani* (UI)  |
+- **HTML5 Canvas** — Board rendering, 5-piece queue, ghost outline, hard-drop trails, and particles
+- **CSS Variables & Animations** — Theme switching, board impact nudges, and HUD telemetry
+- **Web Audio API** — Procedural sound synthesis
+- **`localStorage`** — Career XP, rank rating, mode PBs, achievements, handling tuning, and theme persistence
 
 ---
 
-## File Structure
+## How to Play
 
-```
-nexris-tetris/
-└── index.html   # Complete game — HTML, CSS, and JavaScript in one file
-```
-
----
-
-## License
-
-This project is open source. Feel free to fork, remix, and build on it.
+NEXRIS is a **zero-dependency, single-file web app**. Open `index.html` in any modern browser—no build step or server required.
