@@ -3,62 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEXRIS — Cyberpunk Block Arena</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <title>NEXRIS — Resonance of the Blocks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&family=Quicksand:wght@600;700&family=Special+Elite&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #050810;
-      --panel: rgba(10, 15, 35, 0.86);
-      --panel-strong: rgba(12, 18, 42, 0.96);
-      --border: rgba(80, 120, 255, 0.25);
-      --glow-blue: #4a8fff;
-      --glow-cyan: #00f5ff;
-      --glow-pink: #ff2d9b;
-      --glow-yellow: #ffe600;
-      --glow-green: #00ff88;
-      --text: #d6e4ff;
-      --text-dim: #6274a8;
+      --bg-top: #96c2cb;
+      --bg-bot: #b3d7dd;
+      --panel: rgba(247, 241, 222, 0.94);
+      --board-bg: rgba(250, 245, 229, 0.86);
+      --ink: #294452;
+      --ink-soft: #5a7886;
+      --accent: #d98668;
+      --accent2: #75aeb9;
+      --cream: #fbf6e6;
+      --sand: #eddab1;
+      --shadow-ink: rgba(41, 68, 82, 0.16);
     }
 
     body {
-      background: var(--bg);
-      font-family: 'Rajdhani', sans-serif;
-      color: var(--text);
+      background: linear-gradient(175deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px 14px;
+      padding: 10px 16px 12px;
       overflow-x: hidden;
       user-select: none;
       -webkit-user-select: none;
+      position: relative;
     }
 
-    /* Animated background grid */
+    /* Subtle watercolor paper grain */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(74, 143, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(74, 143, 255, 0.045) 1px, transparent 1px);
-      background-size: 40px 40px;
-      animation: gridScroll 20s linear infinite;
+        radial-gradient(rgba(41, 68, 82, 0.035) 1px, transparent 1px),
+        radial-gradient(rgba(255, 253, 245, 0.25) 1px, transparent 1px);
+      background-size: 24px 24px, 18px 18px;
+      background-position: 0 0, 9px 9px;
       z-index: 0;
       pointer-events: none;
     }
-    body::after {
-      content: '';
+
+    /* Coastal SVG Scenery Layer */
+    .scenery-layer {
       position: fixed;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 45%, rgba(74, 100, 255, 0.11) 0%, transparent 70%);
       z-index: 0;
       pointer-events: none;
+      overflow: hidden;
     }
-    @keyframes gridScroll { to { background-position: 0 40px; } }
+    .waves-bg {
+      position: absolute;
+      inset: 0;
+      width: 110%;
+      height: 100%;
+      opacity: 0.42;
+      animation: waveDrift 18s ease-in-out infinite alternate;
+    }
+    @keyframes waveDrift {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-28px); }
+    }
+    .lighthouse-art {
+      position: absolute;
+      right: -10px;
+      bottom: -8px;
+      width: min(360px, 34vw);
+      height: auto;
+      opacity: 0.92;
+    }
+    .beach-art {
+      position: absolute;
+      left: -10px;
+      bottom: -6px;
+      width: min(360px, 34vw);
+      height: auto;
+      opacity: 0.9;
+    }
 
     /* ── Top HUD Bar ──────────────────────────────────────────────────── */
     .top-bar {
@@ -69,7 +98,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -78,104 +107,130 @@
       align-items: center;
       gap: 12px;
     }
+
+    .title-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 2px 8px;
+    }
+    .title-stroke {
+      position: absolute;
+      left: -6px;
+      top: 2px;
+      width: 146px;
+      height: 36px;
+      z-index: 0;
+      pointer-events: none;
+    }
     .brand-logo {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: 6px;
-      background: linear-gradient(135deg, var(--glow-cyan), var(--glow-blue), var(--glow-pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 0 14px rgba(0, 245, 255, 0.4));
+      position: relative;
+      z-index: 1;
+      font-family: 'Caveat', 'Patrick Hand', cursive;
+      font-size: 2.05rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      line-height: 0.95;
+      color: var(--ink);
       cursor: default;
+    }
+    .sound-note {
+      position: relative;
+      z-index: 1;
+      font-family: 'Special Elite', 'Patrick Hand', monospace;
+      font-size: 0.62rem;
+      color: var(--ink);
+      opacity: 0.78;
+      margin-top: 2px;
+      letter-spacing: 0.3px;
     }
 
     .profile-pill {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--border);
+      background: var(--cream);
+      border: 1.8px solid var(--ink);
       border-radius: 999px;
       padding: 4px 12px 4px 6px;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.15s;
+      box-shadow: 0 3px 0 var(--shadow-ink);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
     .profile-pill:hover {
-      border-color: var(--glow-cyan);
       transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--shadow-ink);
     }
     .rank-chip {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 900;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.92rem;
+      font-weight: 700;
       min-width: 28px;
       height: 24px;
-      padding: 0 6px;
+      padding: 0 7px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, var(--glow-cyan), var(--glow-pink));
-      color: #050810;
-      box-shadow: 0 0 10px rgba(0, 245, 255, 0.35);
+      background: var(--accent);
+      border: 1.5px solid var(--ink);
+      color: var(--cream);
     }
     .xp-mini {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      min-width: 74px;
+      min-width: 72px;
     }
     .xp-mini-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.56rem;
-      letter-spacing: 1.5px;
-      color: var(--text);
+      font-family: 'Special Elite', monospace;
+      font-size: 0.58rem;
+      color: var(--ink);
       display: flex;
       justify-content: space-between;
     }
     .xp-mini-bar {
-      height: 3px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 2px;
+      height: 4px;
+      background: rgba(41, 68, 82, 0.14);
+      border-radius: 99px;
       overflow: hidden;
     }
     .xp-mini-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--glow-cyan), var(--glow-pink));
+      background: var(--accent);
       transition: width 0.4s ease;
     }
 
-    /* Mode Selector */
+    /* Mode Selector Pills */
     .mode-tabs {
       display: flex;
       gap: 6px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      backdrop-filter: blur(10px);
+      background: rgba(251, 246, 230, 0.72);
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 5px;
+      box-shadow: 0 3px 0 var(--shadow-ink);
     }
     .mode-tab {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 7px 11px;
-      border: none;
-      border-radius: 7px;
+      font-family: 'Special Elite', 'Quicksand', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.6px;
+      padding: 6px 12px;
+      border: 1.5px solid transparent;
+      border-radius: 999px;
       background: transparent;
-      color: var(--text-dim);
+      color: var(--ink-soft);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.18s;
     }
-    .mode-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .mode-tab:hover { color: var(--ink); background: rgba(255, 253, 245, 0.6); }
     .mode-tab.active {
-      background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(74, 143, 255, 0.28));
-      color: #fff;
-      box-shadow: inset 0 0 0 1px var(--glow-cyan), 0 0 14px rgba(0, 245, 255, 0.18);
+      background: var(--cream);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 0 2px 0 var(--shadow-ink);
     }
 
     /* Right HUD Controls */
@@ -185,45 +240,44 @@
       gap: 8px;
     }
     .icon-btn {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 1px;
+      font-family: 'Special Elite', 'Quicksand', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.6px;
       height: 32px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.8px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      box-shadow: 0 3px 0 var(--shadow-ink);
+      transition: transform 0.15s, background 0.15s;
     }
-    .icon-btn:hover { border-color: var(--glow-cyan); color: #fff; transform: translateY(-1px); }
-    .icon-btn.muted { color: var(--text-dim); opacity: 0.75; }
+    .icon-btn:hover { background: #fffdf5; transform: translateY(-1px); }
+    .icon-btn.muted { color: var(--ink-soft); opacity: 0.75; }
 
     .theme-bar {
       display: flex;
       gap: 6px;
       align-items: center;
-      background: var(--panel);
-      border: 1px solid var(--border);
+      background: var(--cream);
+      border: 1.8px solid var(--ink);
       border-radius: 999px;
       padding: 6px 10px;
-      backdrop-filter: blur(10px);
+      box-shadow: 0 3px 0 var(--shadow-ink);
     }
     .theme-btn {
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      border: 2px solid transparent;
+      border: 1.5px solid var(--ink);
       cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.2s;
     }
-    .theme-btn:hover { transform: scale(1.2); }
-    .theme-btn.active { border-color: #fff; transform: scale(1.18); }
+    .theme-btn:hover { transform: scale(1.18); }
+    .theme-btn.active { transform: scale(1.22); box-shadow: 0 0 0 2px var(--cream), 0 0 0 3.5px var(--ink); }
 
     /* ── Main Arena Layout ────────────────────────────────────────────── */
     .arena {
@@ -233,65 +287,58 @@
       align-items: flex-start;
       justify-content: center;
       gap: 16px;
-      margin: 10px 0;
+      margin: 8px 0;
     }
 
     .side-col {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      width: 164px;
+      width: 168px;
     }
 
     .panel {
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 0 28px rgba(74, 143, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: 0 4px 0 var(--shadow-ink);
     }
     .panel-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      color: var(--glow-cyan);
+      font-family: 'Special Elite', 'Patrick Hand', cursive;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      color: var(--ink);
       text-transform: uppercase;
       margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+      border-bottom: 1.5px dashed rgba(41, 68, 82, 0.25);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .stat-row {
-      margin-bottom: 9px;
-    }
+    .stat-row { margin-bottom: 8px; }
     .stat-row:last-child { margin-bottom: 0; }
     .stat-value {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.32rem;
+      font-family: 'Patrick Hand', 'Quicksand', sans-serif;
+      font-size: 1.48rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: #fff;
-      text-shadow: 0 0 10px var(--glow-cyan);
-      line-height: 1.15;
+      color: var(--ink);
+      line-height: 1.05;
     }
-    .stat-value.bump {
-      animation: statBump 0.18s ease-out;
-    }
+    .stat-value.bump { animation: statBump 0.18s ease-out; }
     @keyframes statBump {
       0% { transform: scale(1); }
-      50% { transform: scale(1.1); color: var(--glow-cyan); }
+      50% { transform: scale(1.1); color: var(--accent); }
       100% { transform: scale(1); }
     }
     .stat-label {
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: var(--text-dim);
+      font-family: 'Special Elite', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 1.2px;
+      color: var(--ink-soft);
       text-transform: uppercase;
     }
     .stat-grid-2 {
@@ -299,33 +346,33 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-    .stat-grid-2 .stat-value { font-size: 1.02rem; }
+    .stat-grid-2 .stat-value { font-size: 1.15rem; }
 
     /* Progress bars */
     .bar-bg {
-      height: 5px;
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 3px;
+      height: 6px;
+      background: rgba(41, 68, 82, 0.12);
+      border: 1px solid rgba(41, 68, 82, 0.25);
+      border-radius: 99px;
       margin-top: 5px;
       overflow: hidden;
     }
     .bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--glow-blue), var(--glow-cyan));
-      border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      border-radius: 99px;
       transition: width 0.25s ease;
-      box-shadow: 0 0 8px var(--glow-cyan);
     }
 
     /* Mini canvases */
     .mini-canvas {
       display: block;
       margin: 0 auto;
-      border-radius: 6px;
+      border-radius: 10px;
       transition: opacity 0.15s;
     }
-    .mini-canvas.locked { opacity: 0.35; filter: grayscale(0.6); }
+    .mini-canvas.locked { opacity: 0.35; filter: grayscale(0.5); }
 
     /* Callout / Combo / B2B Panel */
     .callout-panel {
@@ -338,43 +385,36 @@
       background: transparent;
       border-color: transparent;
       box-shadow: none;
-      backdrop-filter: none;
-      padding: 6px 4px;
+      padding: 6px 2px;
     }
     .badge-pill {
       display: inline-block;
       align-self: flex-end;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.65rem;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 4px 10px;
-      border-radius: 6px;
+      letter-spacing: 0.8px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1.6px solid var(--ink);
+      box-shadow: 0 2px 0 var(--shadow-ink);
       opacity: 0;
       transform: translateX(8px);
       transition: opacity 0.2s, transform 0.2s;
     }
     .badge-pill.visible { opacity: 1; transform: translateX(0); }
-    .badge-b2b {
-      background: rgba(255, 230, 0, 0.14);
-      border: 1px solid rgba(255, 230, 0, 0.5);
-      color: #ffe600;
-      text-shadow: 0 0 8px rgba(255, 230, 0, 0.5);
-    }
-    .badge-combo {
-      background: rgba(0, 245, 255, 0.14);
-      border: 1px solid var(--glow-cyan);
-      color: var(--glow-cyan);
-      text-shadow: 0 0 10px var(--glow-cyan);
-    }
+    .badge-b2b { background: #f3dc97; color: var(--ink); }
+    .badge-combo { background: var(--cream); color: var(--accent); }
     .callout-text {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      color: #fff;
-      text-shadow: 0 0 14px var(--glow-pink);
-      min-height: 22px;
+      font-family: 'Caveat', 'Patrick Hand', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(251, 246, 230, 0.82);
+      border-radius: 999px;
+      padding: 1px 10px;
+      align-self: flex-end;
+      min-height: 24px;
       opacity: 0;
       transition: opacity 0.25s;
     }
@@ -387,39 +427,38 @@
     }
     .canvas-container {
       position: relative;
-      border-radius: 10px;
-      padding: 2px;
-      background: linear-gradient(180deg, rgba(74, 143, 255, 0.35), rgba(0, 245, 255, 0.22));
-      box-shadow:
-        0 0 42px rgba(74, 143, 255, 0.2),
-        0 0 85px rgba(0, 245, 255, 0.09);
-      transition: box-shadow 0.25s;
+      border-radius: 16px;
+      padding: 4px;
+      background: var(--cream);
+      border: 2.2px solid var(--ink);
+      box-shadow: 0 6px 0 var(--shadow-ink), 0 12px 26px rgba(41, 68, 82, 0.14);
+      transition: border-color 0.25s, background 0.25s;
     }
     .canvas-container.danger {
-      background: linear-gradient(180deg, rgba(255, 45, 100, 0.85), rgba(255, 45, 100, 0.25));
-      box-shadow: 0 0 45px rgba(255, 45, 100, 0.42);
+      background: #f9d5cb;
+      border-color: #b84b3e;
       animation: dangerPulse 0.7s ease-in-out infinite alternate;
     }
     @keyframes dangerPulse {
-      from { filter: brightness(1); }
-      to { filter: brightness(1.18); }
+      from { transform: scale(1); }
+      to { transform: scale(1.006); }
     }
 
     #gameCanvas {
       display: block;
-      background: rgba(4, 7, 15, 0.94);
-      border-radius: 8px;
+      background: var(--board-bg);
+      border-radius: 11px;
     }
 
-    /* Lock delay thin neon bar at bottom of board */
+    /* Lock delay thin cozy bar at bottom of board */
     .lock-bar-track {
       position: absolute;
-      left: 6px;
-      right: 6px;
-      bottom: 4px;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 2px;
+      left: 10px;
+      right: 10px;
+      bottom: 7px;
+      height: 4px;
+      background: rgba(41, 68, 82, 0.12);
+      border-radius: 99px;
       overflow: hidden;
       pointer-events: none;
       opacity: 0;
@@ -429,7 +468,7 @@
     .lock-bar-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, var(--glow-cyan), var(--glow-pink));
+      background: var(--accent);
       transform-origin: left;
     }
 
@@ -439,161 +478,160 @@
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: 14px;
       z-index: 6;
     }
     .float-pop {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 0.86rem;
-      letter-spacing: 2px;
-      color: #fff;
-      text-shadow: 0 0 12px var(--glow-cyan), 0 2px 6px rgba(0, 0, 0, 0.9);
+      font-family: 'Patrick Hand', cursive;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+      background: rgba(251, 246, 230, 0.92);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 1px 10px;
       white-space: nowrap;
       animation: floatUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .float-pop.big {
-      font-size: 1.05rem;
-      color: #ffe600;
-      text-shadow: 0 0 16px rgba(255, 230, 0, 0.8), 0 2px 8px #000;
+      font-size: 1.12rem;
+      background: #f5df9c;
     }
     @keyframes floatUp {
       0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
-      18% { opacity: 1; transform: translate(-50%, 0px) scale(1.06); }
+      18% { opacity: 1; transform: translate(-50%, 0px) scale(1.05); }
       100% { opacity: 0; transform: translate(-50%, -44px) scale(0.96); }
     }
 
     /* Countdown display */
     #countdownOverlay {
       position: absolute;
-      inset: 0;
+      inset: 4px;
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 12;
       pointer-events: none;
-      background: rgba(5, 8, 16, 0.45);
-      border-radius: 8px;
+      background: rgba(250, 245, 229, 0.55);
+      border-radius: 11px;
     }
     #countdownText {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 3.4rem;
-      font-weight: 900;
-      letter-spacing: 4px;
-      color: #fff;
-      text-shadow: 0 0 28px var(--glow-cyan);
+      font-family: 'Caveat', 'Patrick Hand', cursive;
+      font-size: 4.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 30px;
+      box-shadow: 0 4px 0 var(--shadow-ink);
       animation: countPop 0.35s ease-out;
     }
     @keyframes countPop {
-      0% { transform: scale(1.55); opacity: 0; }
+      0% { transform: scale(1.4); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     /* Main Board Overlay (Start / Pause / Results) */
     #overlay {
       position: absolute;
-      inset: 2px;
+      inset: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px 18px;
-      background: rgba(5, 8, 16, 0.9);
-      backdrop-filter: blur(8px);
-      border-radius: 8px;
+      background: rgba(247, 241, 222, 0.92);
+      backdrop-filter: blur(4px);
+      border-radius: 11px;
       z-index: 15;
       text-align: center;
-      gap: 12px;
+      gap: 11px;
     }
     #overlay h2 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: 4px;
-      background: linear-gradient(135deg, var(--glow-cyan), var(--glow-pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 0 12px rgba(0, 245, 255, 0.45));
+      font-family: 'Caveat', 'Patrick Hand', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--ink);
+      line-height: 1;
     }
     .overlay-sub {
-      color: var(--text-dim);
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-      max-width: 240px;
-      line-height: 1.35;
+      font-family: 'Special Elite', 'Quicksand', sans-serif;
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      max-width: 245px;
+      line-height: 1.45;
     }
 
     .grade-badge {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.6rem;
-      font-weight: 900;
+      font-family: 'Caveat', 'Patrick Hand', cursive;
+      font-size: 2.7rem;
+      font-weight: 700;
       line-height: 1;
-      padding: 6px 18px;
-      border-radius: 10px;
-      background: rgba(0, 245, 255, 0.1);
-      border: 1px solid var(--glow-cyan);
-      color: #fff;
-      text-shadow: 0 0 22px var(--glow-cyan);
+      padding: 4px 20px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      color: var(--accent);
+      box-shadow: 0 3px 0 var(--shadow-ink);
     }
     .pb-tag {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      padding: 3px 10px;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 1px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 230, 0, 0.18);
-      border: 1px solid #ffe600;
-      color: #ffe600;
-      box-shadow: 0 0 14px rgba(255, 230, 0, 0.25);
+      background: #f5df9c;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
     }
     .result-hero {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.9rem;
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 0 0 18px var(--glow-cyan);
+      font-family: 'Patrick Hand', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--ink);
       font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
     .result-grid {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--cream);
+      border: 1.6px solid var(--ink);
+      border-radius: 12px;
       padding: 8px;
     }
     .rg-item { display: flex; flex-direction: column; gap: 1px; }
     .rg-val {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.85rem;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.02rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--ink);
     }
     .rg-lbl {
-      font-size: 0.58rem;
-      letter-spacing: 1.2px;
-      color: var(--text-dim);
+      font-family: 'Special Elite', monospace;
+      font-size: 0.56rem;
+      color: var(--ink-soft);
       text-transform: uppercase;
     }
     .xp-gain-box {
       width: 100%;
       text-align: left;
       font-size: 0.72rem;
-      letter-spacing: 1px;
     }
     .xp-gain-head {
       display: flex;
       justify-content: space-between;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.62rem;
-      color: var(--glow-cyan);
+      font-family: 'Special Elite', monospace;
+      font-size: 0.64rem;
+      color: var(--ink);
       margin-bottom: 4px;
     }
 
@@ -604,38 +642,33 @@
       justify-content: center;
       margin-top: 2px;
     }
+    /* Cream Paper Pill Buttons like Resonance of the Ocean */
     .btn {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      padding: 11px 22px;
-      border: none;
-      border-radius: 8px;
+      font-family: 'Special Elite', 'Patrick Hand', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      padding: 10px 26px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--glow-blue), var(--glow-cyan));
-      color: #04070f;
-      transition: transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 0 18px rgba(0, 245, 255, 0.3);
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--shadow-ink);
+      transition: transform 0.14s, background 0.14s, box-shadow 0.14s;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(0, 245, 255, 0.55); }
-    .btn.secondary {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: none;
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #fffdf5;
+      box-shadow: 0 5px 0 var(--shadow-ink);
     }
-    .btn.secondary:hover { border-color: var(--glow-cyan); color: #fff; }
-    .btn.accent {
-      background: linear-gradient(135deg, #cc44ff, var(--glow-pink));
-      color: #fff;
-      box-shadow: 0 0 18px rgba(255, 45, 155, 0.35);
-    }
+    .btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--shadow-ink); }
+    .btn.secondary { background: rgba(255, 253, 245, 0.7); }
+    .btn.accent { background: var(--accent); color: var(--cream); }
 
-    .flash { animation: flashAnim 0.16s ease-out; }
+    .flash { animation: flashAnim 0.18s ease-out; }
     @keyframes flashAnim {
       0% { filter: brightness(1); }
-      45% { filter: brightness(2.1); }
+      45% { filter: brightness(1.12); }
       100% { filter: brightness(1); }
     }
 
@@ -644,27 +677,33 @@
       position: relative;
       z-index: 2;
       display: flex;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
       max-width: 960px;
+      background: rgba(247, 241, 222, 0.85);
+      border: 1.6px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 16px;
+      box-shadow: 0 3px 0 var(--shadow-ink);
     }
     .ctrl-item {
       display: flex;
       align-items: center;
       gap: 5px;
+      font-family: 'Quicksand', sans-serif;
       font-size: 0.72rem;
-      letter-spacing: 1px;
-      color: var(--text-dim);
+      font-weight: 700;
+      color: var(--ink-soft);
     }
     .key {
-      background: rgba(74, 143, 255, 0.12);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 2px 6px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.56rem;
-      color: var(--glow-cyan);
+      background: var(--cream);
+      border: 1.4px solid var(--ink);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.6rem;
+      color: var(--ink);
     }
 
     .touch-controls {
@@ -679,21 +718,21 @@
     }
     .touch-cluster { display: flex; gap: 6px; }
     .touch-btn {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      min-width: 48px;
+      font-family: 'Special Elite', sans-serif;
+      font-size: 0.75rem;
+      min-width: 46px;
       height: 44px;
       padding: 0 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: #fff;
+      border-radius: 999px;
+      border: 1.8px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--shadow-ink);
       touch-action: manipulation;
     }
     .touch-btn:active {
-      background: rgba(0, 245, 255, 0.25);
-      border-color: var(--glow-cyan);
+      background: var(--sand);
+      transform: translateY(2px);
     }
 
     /* ── Modals (Settings & Career/Achievements) ──────────────────────── */
@@ -701,8 +740,8 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(3, 5, 12, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(41, 68, 82, 0.42);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -714,69 +753,68 @@
       max-width: 540px;
       max-height: 86vh;
       overflow-y: auto;
-      background: var(--panel-strong);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--panel);
+      border: 2.2px solid var(--ink);
+      border-radius: 18px;
       padding: 20px 22px;
-      box-shadow: 0 0 50px rgba(0, 245, 255, 0.16);
+      box-shadow: 0 8px 0 var(--shadow-ink), 0 16px 32px rgba(41, 68, 82, 0.2);
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px dashed rgba(41, 68, 82, 0.28);
     }
     .modal-head h3 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 3px;
-      color: var(--glow-cyan);
+      font-family: 'Caveat', 'Patrick Hand', cursive;
+      font-size: 1.55rem;
+      color: var(--ink);
     }
     .close-x {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      background: var(--cream);
+      border: 1.6px solid var(--ink);
+      color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
       cursor: pointer;
       font-size: 1rem;
     }
-    .close-x:hover { border-color: var(--glow-pink); color: #fff; }
+    .close-x:hover { background: var(--accent); color: var(--cream); }
 
     .setting-row {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 5px;
+      margin-bottom: 13px;
     }
     .setting-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 1px;
+      font-size: 0.88rem;
+      font-weight: 700;
     }
     .setting-val {
-      font-family: 'Orbitron', sans-serif;
+      font-family: 'Special Elite', monospace;
       font-size: 0.76rem;
-      color: var(--glow-cyan);
+      color: var(--accent);
     }
     input[type="range"] {
       width: 100%;
-      accent-color: var(--glow-cyan);
+      accent-color: var(--accent);
       cursor: pointer;
     }
-    .setting-hint { font-size: 0.74rem; color: var(--text-dim); }
+    .setting-hint { font-size: 0.74rem; color: var(--ink-soft); }
     .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .toggle-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 0.88rem;
+      font-weight: 600;
     }
 
     .ach-grid {
@@ -786,26 +824,25 @@
       margin-top: 10px;
     }
     .ach-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1.6px solid rgba(41, 68, 82, 0.3);
+      border-radius: 12px;
       padding: 9px 10px;
-      background: rgba(255, 255, 255, 0.02);
-      opacity: 0.5;
+      background: rgba(255, 253, 245, 0.5);
+      opacity: 0.55;
     }
     .ach-card.unlocked {
       opacity: 1;
-      border-color: var(--glow-cyan);
-      background: rgba(0, 245, 255, 0.07);
-      box-shadow: 0 0 14px rgba(0, 245, 255, 0.08);
+      border-color: var(--ink);
+      background: var(--cream);
+      box-shadow: 0 3px 0 var(--shadow-ink);
     }
     .ach-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.65rem;
-      letter-spacing: 1px;
-      color: #fff;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.7rem;
+      color: var(--ink);
       margin-bottom: 2px;
     }
-    .ach-desc { font-size: 0.74rem; color: var(--text-dim); line-height: 1.25; }
+    .ach-desc { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.25; }
 
     /* Achievement Toast */
     #toastContainer {
@@ -819,25 +856,24 @@
       pointer-events: none;
     }
     .toast {
-      background: var(--panel-strong);
-      border: 1px solid var(--glow-cyan);
-      border-radius: 10px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
       padding: 10px 14px;
-      box-shadow: 0 0 24px rgba(0, 245, 255, 0.25);
+      box-shadow: 0 4px 0 var(--shadow-ink);
       animation: toastIn 0.3s ease-out;
       min-width: 220px;
     }
     .toast-kicker {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.55rem;
-      letter-spacing: 2px;
-      color: #ffe600;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.58rem;
+      color: var(--accent);
     }
     .toast-name {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.78rem;
-      color: #fff;
-      margin-top: 2px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
     }
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(12px); }
@@ -845,6 +881,9 @@
     }
 
     /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .lighthouse-art, .beach-art { opacity: 0.45; }
+    }
     @media (max-width: 820px) {
       .arena { gap: 10px; }
       .side-col { width: 132px; }
@@ -856,7 +895,7 @@
     @media (max-width: 600px) {
       .top-bar { justify-content: center; }
       .side-col { width: 104px; }
-      .stat-value { font-size: 1rem; }
+      .stat-value { font-size: 1.08rem; }
       #gameCanvas { width: 210px; height: 420px; }
     }
     @media (pointer: coarse) {
@@ -866,10 +905,78 @@
 </head>
 <body>
 
+<!-- Hand-Drawn Coastal Scenery Backdrop -->
+<div class="scenery-layer" aria-hidden="true">
+  <!-- Drifting ink waves -->
+  <svg class="waves-bg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" fill="none">
+    <g stroke="#294452" stroke-width="1.5" stroke-linecap="round">
+      <path d="M40 90 Q85 72 130 90 M280 75 Q335 55 390 75 M540 95 Q590 76 640 95 M810 80 Q860 62 910 80 M1030 92 Q1080 74 1130 92"/>
+      <path d="M120 170 Q175 152 230 170 M430 165 Q485 148 540 165 M710 185 Q765 166 820 185 M950 160 Q1000 144 1050 160"/>
+      <path d="M55 270 Q110 250 165 270 M320 285 Q375 266 430 285 M620 265 Q675 248 730 265 M890 280 Q940 262 990 280"/>
+      <path d="M150 390 Q205 372 260 390 M460 400 Q515 382 570 400 M760 385 Q815 368 870 385"/>
+      <path d="M70 500 Q120 482 170 500 M360 515 Q415 498 470 515 M670 505 Q725 488 780 505"/>
+      <path d="M110 610 Q165 592 220 610 M440 625 Q495 608 550 625"/>
+      <path d="M85 125 h22 M210 220 h18 M480 120 h26 M680 230 h20 M920 120 h24 M250 450 h22 M590 340 h20 M830 455 h24" opacity="0.5"/>
+    </g>
+  </svg>
+
+  <!-- Sandy Cove & Starfish (Bottom-Left) -->
+  <svg class="beach-art" viewBox="0 0 380 240" fill="none">
+    <path d="M-10 240 C40 170 140 130 290 160 C330 168 355 205 365 240 Z" fill="#b7d7dc" opacity="0.45"/>
+    <path d="M-10 240 C35 182 135 148 275 182 C295 188 308 214 315 240 Z" fill="#eddab1" stroke="#294452" stroke-width="1.8"/>
+    <!-- Coastal rock -->
+    <path d="M165 188 L185 135 L212 124 L235 142 L255 136 L270 168 L248 195 L182 198 Z" fill="#9e876e" stroke="#294452" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M198 148 L212 162 L232 150 M222 168 L238 182" stroke="#294452" stroke-width="1.3" stroke-linecap="round"/>
+    <!-- Cute tiny starfish -->
+    <path d="M135 196 L138 189 L141 196 L148 196 L142 200 L145 207 L138 202 L132 207 L134 200 L128 196 Z" fill="#fbf6e6" stroke="#294452" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M156 212 L158 207 L160 212 L165 212 L161 215 L163 220 L158 217 L154 220 L155 215 L151 212 Z" fill="#fbf6e6" stroke="#294452" stroke-width="1.3" stroke-linejoin="round"/>
+  </svg>
+
+  <!-- Coastal Lighthouse Island (Bottom-Right) -->
+  <svg class="lighthouse-art" viewBox="0 0 380 420" fill="none">
+    <!-- Grassy island cliff -->
+    <path d="M70 425 C90 345 140 275 235 255 C305 240 355 255 390 285 L390 425 Z" fill="#a8c17d" stroke="#294452" stroke-width="2"/>
+    <path d="M125 320 L132 308 M142 315 L146 303 M162 298 L168 286 M192 280 L196 268" stroke="#294452" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Lighthouse Tower -->
+    <path d="M242 292 L254 118 L322 118 L334 292 Z" fill="#f5eed9" stroke="#294452" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Terracotta band -->
+    <path d="M253 136 L323 136 L324 152 L252 152 Z" fill="#d98668" stroke="#294452" stroke-width="1.8"/>
+    <!-- Railing & Lantern Room -->
+    <rect x="246" y="102" width="84" height="16" rx="3" fill="#f5eed9" stroke="#294452" stroke-width="1.8"/>
+    <path d="M258 102 L258 118 M272 102 L272 118 M288 102 L288 118 M304 102 L304 118 M318 102 L318 118" stroke="#294452" stroke-width="1.3"/>
+    <rect x="256" y="72" width="64" height="30" fill="#7daebc" stroke="#294452" stroke-width="1.8"/>
+    <path d="M256 72 L272 102 L288 72 L304 102 L320 72" stroke="#294452" stroke-width="1.3"/>
+    <!-- Dome -->
+    <path d="M252 72 C252 38 324 38 324 72 Z" fill="#d98668" stroke="#294452" stroke-width="2"/>
+    <rect x="278" y="34" width="20" height="9" rx="2" fill="#d98668" stroke="#294452" stroke-width="1.6"/>
+    <line x1="288" y1="34" x2="288" y2="20" stroke="#294452" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Tower windows & weathered plaster -->
+    <rect x="284" y="176" width="8" height="14" rx="2" fill="#294452"/>
+    <rect x="284" y="216" width="8" height="14" rx="2" fill="#294452"/>
+    <rect x="284" y="256" width="8" height="14" rx="2" fill="#294452"/>
+    <path d="M246 250 L262 242 L268 265 L254 275 L245 268 Z" fill="#cbb999" stroke="#294452" stroke-width="1.3"/>
+    <!-- Small coastal cottage & megaphone -->
+    <path d="M135 425 L146 338 L228 314 L268 354 L262 425 Z" fill="#f5eed9" stroke="#294452" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M142 338 L228 312 L272 344 L194 370 Z" fill="#b79b7e" stroke="#294452" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Megaphone horn -->
+    <ellipse cx="195" cy="298" rx="18" ry="20" fill="#d98668" stroke="#294452" stroke-width="1.8"/>
+    <path d="M198 294 L224 304 L220 314 L194 304 Z" fill="#c77255" stroke="#294452" stroke-width="1.6"/>
+  </svg>
+</div>
+
 <!-- Top Bar -->
 <header class="top-bar">
   <div class="brand-group">
-    <div class="brand-logo">NEXRIS</div>
+    <div class="title-wrap">
+      <svg class="title-stroke" viewBox="0 0 180 42" fill="none">
+        <path d="M8 26 C35 12, 72 34, 110 20 C135 12, 155 24, 170 18" stroke="#fbf6e6" stroke-width="18" stroke-linecap="round" opacity="0.88"/>
+        <circle cx="164" cy="31" r="4" fill="#fbf6e6"/>
+        <circle cx="20" cy="34" r="3" fill="#fbf6e6"/>
+      </svg>
+      <div class="brand-logo">NEXRIS</div>
+      <div class="sound-note">※ Please turn on the sound to enjoy the game.</div>
+    </div>
+
     <button class="profile-pill" onclick="openModal('careerModal')" title="Career Stats & Achievements">
       <span class="rank-chip" id="hudRank">D</span>
       <div class="xp-mini">
@@ -883,21 +990,21 @@
   </div>
 
   <div class="mode-tabs" role="tablist" aria-label="Game Modes">
-    <button class="mode-tab active" data-mode="marathon" onclick="selectMode('marathon')">MARATHON</button>
-    <button class="mode-tab" data-mode="sprint" onclick="selectMode('sprint')">40L SPRINT</button>
-    <button class="mode-tab" data-mode="blitz" onclick="selectMode('blitz')">2M BLITZ</button>
-    <button class="mode-tab" data-mode="zen" onclick="selectMode('zen')">ZEN</button>
+    <button class="mode-tab active" data-mode="marathon" onclick="selectMode('marathon')">Marathon</button>
+    <button class="mode-tab" data-mode="sprint" onclick="selectMode('sprint')">40L Sprint</button>
+    <button class="mode-tab" data-mode="blitz" onclick="selectMode('blitz')">2M Blitz</button>
+    <button class="mode-tab" data-mode="zen" onclick="selectMode('zen')">Zen</button>
   </div>
 
   <div class="hud-actions">
     <button class="icon-btn" id="muteBtn" onclick="toggleMute()" title="Toggle Sound">SFX ON</button>
-    <button class="icon-btn" onclick="openModal('settingsModal')" title="Handling & Settings">TUNING</button>
-    <div class="theme-bar" title="Color Theme">
-      <button class="theme-btn active" id="tb0" style="background:linear-gradient(135deg,#00f5ff,#ff2d9b)" onclick="setTheme(0)" title="Cyberpunk"></button>
-      <button class="theme-btn" id="tb1" style="background:linear-gradient(135deg,#ff8c00,#ffe600)" onclick="setTheme(1)" title="Retro"></button>
-      <button class="theme-btn" id="tb2" style="background:linear-gradient(135deg,#0066ff,#00ccff)" onclick="setTheme(2)" title="Ocean"></button>
-      <button class="theme-btn" id="tb3" style="background:linear-gradient(135deg,#9b00ff,#ff00cc)" onclick="setTheme(3)" title="Synthwave"></button>
-      <button class="theme-btn" id="tb4" style="background:linear-gradient(135deg,#00ff41,#007700)" onclick="setTheme(4)" title="Matrix"></button>
+    <button class="icon-btn" onclick="openModal('settingsModal')" title="Handling & Settings">Tuning</button>
+    <div class="theme-bar" title="Watercolor Palette">
+      <button class="theme-btn active" id="tb0" style="background:linear-gradient(135deg,#96c2cb,#d98668)" onclick="setTheme(0)" title="Seafoam Cove"></button>
+      <button class="theme-btn" id="tb1" style="background:linear-gradient(135deg,#e3b8a6,#d6786b)" onclick="setTheme(1)" title="Sunset Lighthouse"></button>
+      <button class="theme-btn" id="tb2" style="background:linear-gradient(135deg,#b7ceb0,#7ea16b)" onclick="setTheme(2)" title="Matcha Meadow"></button>
+      <button class="theme-btn" id="tb3" style="background:linear-gradient(135deg,#9fb4d6,#6f8ec4)" onclick="setTheme(3)" title="Starry Tide"></button>
+      <button class="theme-btn" id="tb4" style="background:linear-gradient(135deg,#e4c4ca,#d17b90)" onclick="setTheme(4)" title="Sakura Harbor"></button>
     </div>
   </div>
 </header>
@@ -907,12 +1014,12 @@
   <!-- Left Column: Hold + Telemetry + Callouts -->
   <div class="side-col">
     <div class="panel">
-      <div class="panel-title"><span>Hold</span><span style="opacity:.6">SHIFT / C</span></div>
+      <div class="panel-title"><span>Hold</span><span style="opacity:.65">SHIFT / C</span></div>
       <canvas id="holdCanvas" class="mini-canvas" width="120" height="72"></canvas>
     </div>
 
     <div class="panel">
-      <div class="panel-title"><span>Telemetry</span><span id="modeTag">ENDLESS</span></div>
+      <div class="panel-title"><span>Logbook</span><span id="modeTag">ENDLESS</span></div>
 
       <div class="stat-row">
         <div class="stat-value" id="scoreDisplay">0</div>
@@ -969,7 +1076,7 @@
 
       <div id="overlay">
         <h2 id="overlayTitle">MARATHON</h2>
-        <p class="overlay-sub" id="overlayMsg">Climb levels, chain T-Spins & Back-to-Backs, and chase a new Personal Best.</p>
+        <p class="overlay-sub" id="overlayMsg">Climb levels as gravity accelerates. Chain T-Spins &amp; Back-to-Backs for massive scores.</p>
 
         <div class="grade-badge" id="overlayGrade" style="display:none">S+</div>
         <div class="pb-tag" id="overlayPbTag" style="display:none">NEW PERSONAL BEST</div>
@@ -993,9 +1100,9 @@
         </div>
 
         <div class="btn-row">
-          <button class="btn" id="startBtn" onclick="startSelectedMode()">PLAY</button>
-          <button class="btn accent" id="resumeBtn" onclick="resumeGame()" style="display:none">RESUME</button>
-          <button class="btn secondary" id="restartBtn" onclick="startSelectedMode()" style="display:none">RETRY (R)</button>
+          <button class="btn" id="startBtn" onclick="startSelectedMode()">Start</button>
+          <button class="btn accent" id="resumeBtn" onclick="resumeGame()" style="display:none">Resume</button>
+          <button class="btn secondary" id="restartBtn" onclick="startSelectedMode()" style="display:none">Retry (R)</button>
         </div>
       </div>
     </div>
@@ -1009,7 +1116,7 @@
     </div>
 
     <div class="panel" style="cursor:pointer" onclick="openModal('careerModal')">
-      <div class="panel-title"><span>Career</span><span id="achCount">0/12</span></div>
+      <div class="panel-title"><span>Journal</span><span id="achCount">0/12</span></div>
       <div class="stat-row stat-grid-2">
         <div>
           <div class="stat-value" id="careerGames">0</div>
@@ -1032,10 +1139,10 @@
     <button class="touch-btn" data-act="right">▶</button>
   </div>
   <div class="touch-cluster">
-    <button class="touch-btn" data-act="hold">HOLD</button>
+    <button class="touch-btn" data-act="hold">Hold</button>
     <button class="touch-btn" data-act="ccw">↺</button>
     <button class="touch-btn" data-act="cw">↻</button>
-    <button class="touch-btn" data-act="drop">DROP</button>
+    <button class="touch-btn" data-act="drop">Drop</button>
   </div>
 </div>
 
@@ -1056,14 +1163,14 @@
 <div class="modal-backdrop" id="settingsModal" onclick="backdropClose(event, 'settingsModal')">
   <div class="modal">
     <div class="modal-head">
-      <h3>HANDLING &amp; TUNING</h3>
+      <h3>Handling &amp; Tuning</h3>
       <button class="close-x" onclick="closeModal('settingsModal')">×</button>
     </div>
 
     <div class="preset-row">
-      <button class="btn secondary" style="padding:6px 12px;font-size:.6rem" onclick="applyPreset(167, 33, 10)">Standard</button>
-      <button class="btn secondary" style="padding:6px 12px;font-size:.6rem" onclick="applyPreset(133, 10, 20)">Competitive</button>
-      <button class="btn secondary" style="padding:6px 12px;font-size:.6rem" onclick="applyPreset(95, 0, 999)">Hyper (0 ARR)</button>
+      <button class="btn secondary" style="padding:6px 14px;font-size:.66rem" onclick="applyPreset(167, 33, 10)">Standard</button>
+      <button class="btn secondary" style="padding:6px 14px;font-size:.66rem" onclick="applyPreset(133, 10, 20)">Competitive</button>
+      <button class="btn secondary" style="padding:6px 14px;font-size:.66rem" onclick="applyPreset(95, 0, 999)">Hyper (0 ARR)</button>
     </div>
 
     <div class="setting-row">
@@ -1091,11 +1198,11 @@
 
     <div class="toggle-row">
       <span>3-2-1 Countdown Before Start</span>
-      <input type="checkbox" id="chkCountdown" onchange="updateHandling()" style="width:18px;height:18px;accent-color:var(--glow-cyan);cursor:pointer;">
+      <input type="checkbox" id="chkCountdown" onchange="updateHandling()" style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;">
     </div>
     <div class="toggle-row">
       <span>Board Impact Shake &amp; Bounce</span>
-      <input type="checkbox" id="chkShake" onchange="updateHandling()" style="width:18px;height:18px;accent-color:var(--glow-cyan);cursor:pointer;">
+      <input type="checkbox" id="chkShake" onchange="updateHandling()" style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;">
     </div>
   </div>
 </div>
@@ -1104,7 +1211,7 @@
 <div class="modal-backdrop" id="careerModal" onclick="backdropClose(event, 'careerModal')">
   <div class="modal">
     <div class="modal-head">
-      <h3>CAREER &amp; BADGES</h3>
+      <h3>Journal &amp; Badges</h3>
       <button class="close-x" onclick="closeModal('careerModal')">×</button>
     </div>
 
@@ -1210,11 +1317,41 @@ const SCORE_TABLE = [0, 100, 300, 500, 800];
 const LEVEL_SPEEDS = [800,690,580,480,390,310,245,190,145,110,85,68,54,42,33];
 
 const THEMES = [
-  { name:'Cyberpunk', accent:'#00f5ff', accent2:'#ff2d9b', pieces:{I:'#00f5ff',O:'#ffe600',T:'#cc44ff',S:'#00ff88',Z:'#ff2d9b',J:'#4a8fff',L:'#ff8c00'} },
-  { name:'Retro',     accent:'#ff8c00', accent2:'#ffe600', pieces:{I:'#ffe600',O:'#ff8c00',T:'#ff4400',S:'#ffcc00',Z:'#ff6600',J:'#ffaa00',L:'#ff2200'} },
-  { name:'Ocean',     accent:'#00ccff', accent2:'#0066ff', pieces:{I:'#00ccff',O:'#00aaff',T:'#0066ff',S:'#00eeff',Z:'#0099cc',J:'#33bbff',L:'#006699'} },
-  { name:'Synthwave', accent:'#ff00cc', accent2:'#9b00ff', pieces:{I:'#ff00cc',O:'#ffcc00',T:'#9b00ff',S:'#ff66ff',Z:'#cc00ff',J:'#ff0099',L:'#ff6600'} },
-  { name:'Matrix',    accent:'#00ff41', accent2:'#007700', pieces:{I:'#00ff41',O:'#00cc33',T:'#00ff88',S:'#33ff66',Z:'#009922',J:'#00dd44',L:'#00bb33'} },
+  {
+    name: 'Seafoam Cove',
+    bgTop: '#96c2cb', bgBot: '#b3d7dd', panel: 'rgba(247, 241, 222, 0.94)',
+    boardBg: 'rgba(250, 245, 229, 0.86)', ink: '#294452', inkSoft: '#5a7886',
+    accent: '#d98668', accent2: '#75aeb9',
+    pieces: { I: '#7ec4cf', O: '#efd17b', T: '#c7a4d4', S: '#9dc68d', Z: '#e28f7b', J: '#86a9d6', L: '#ebb078' }
+  },
+  {
+    name: 'Sunset Lighthouse',
+    bgTop: '#e3b8a6', bgBot: '#f0d4c2', panel: 'rgba(252, 245, 232, 0.94)',
+    boardBg: 'rgba(253, 248, 238, 0.86)', ink: '#47363c', inkSoft: '#83676e',
+    accent: '#d6786b', accent2: '#e2a96b',
+    pieces: { I: '#8cbdc2', O: '#f0cc79', T: '#c89bb8', S: '#a6c48a', Z: '#df7e78', J: '#8aa4c9', L: '#eba16e' }
+  },
+  {
+    name: 'Matcha Meadow',
+    bgTop: '#b7ceb0', bgBot: '#d3e0c8', panel: 'rgba(248, 245, 230, 0.94)',
+    boardBg: 'rgba(251, 249, 237, 0.86)', ink: '#2e4435', inkSoft: '#617a67',
+    accent: '#7ea16b', accent2: '#d5936a',
+    pieces: { I: '#84c2b8', O: '#ebd27f', T: '#bfa4cb', S: '#96c484', Z: '#de8c7a', J: '#87acc7', L: '#e6ae74' }
+  },
+  {
+    name: 'Starry Tide',
+    bgTop: '#9fb4d6', bgBot: '#c1cfe6', panel: 'rgba(246, 244, 236, 0.94)',
+    boardBg: 'rgba(249, 247, 240, 0.86)', ink: '#2b3854', inkSoft: '#61708f',
+    accent: '#6f8ec4', accent2: '#d8928c',
+    pieces: { I: '#82bed4', O: '#ebd484', T: '#b8a0d9', S: '#96c79c', Z: '#e08fa1', J: '#7c9ed4', L: '#e5b07c' }
+  },
+  {
+    name: 'Sakura Harbor',
+    bgTop: '#e4c4ca', bgBot: '#f1dbe0', panel: 'rgba(252, 246, 243, 0.94)',
+    boardBg: 'rgba(253, 249, 247, 0.86)', ink: '#4c3442', inkSoft: '#856576',
+    accent: '#d17b90', accent2: '#89b3bd',
+    pieces: { I: '#88c1cc', O: '#efd484', T: '#cca0c9', S: '#9ec796', Z: '#e2889b', J: '#8da8d4', L: '#eab182' }
+  },
 ];
 
 const RANK_TIERS = [
@@ -1343,28 +1480,28 @@ function playTone(freq, type, dur, vol = 0.22, delay = 0, slideTo = null) {
   osc.stop(now + dur);
 }
 const sfx = {
-  move: () => playTone(260, 'triangle', 0.03, 0.08),
-  rotate: () => playTone(420, 'sine', 0.045, 0.11, 0, 560),
-  hold: () => playTone(340, 'triangle', 0.07, 0.12, 0, 220),
-  hardDrop: () => { playTone(180, 'sawtooth', 0.08, 0.16, 0, 65); playTone(95, 'square', 0.06, 0.12); },
-  lock: () => playTone(125, 'square', 0.045, 0.09),
-  countTick: (go) => playTone(go ? 880 : 440, 'sine', go ? 0.18 : 0.09, 0.18),
+  move: () => playTone(340, 'sine', 0.035, 0.07),
+  rotate: () => playTone(490, 'sine', 0.055, 0.1, 0, 620),
+  hold: () => playTone(410, 'triangle', 0.08, 0.1, 0, 310),
+  hardDrop: () => { playTone(240, 'triangle', 0.09, 0.15, 0, 115); playTone(160, 'sine', 0.07, 0.12); },
+  lock: () => playTone(190, 'sine', 0.05, 0.09),
+  countTick: (go) => playTone(go ? 784 : 523, 'sine', go ? 0.2 : 0.1, 0.16),
   clear: (count, comboVal, isSpecial) => {
     const scale = [523, 587, 659, 698, 784, 880, 987, 1046, 1175, 1318];
     const baseIdx = Math.min(scale.length - 1, Math.max(0, comboVal));
     const root = scale[baseIdx];
-    playTone(root, 'sine', 0.14, 0.2);
-    if (count >= 2) playTone(root * 1.25, 'triangle', 0.16, 0.18, 0.04);
+    playTone(root, 'sine', 0.16, 0.18);
+    if (count >= 2) playTone(root * 1.25, 'sine', 0.18, 0.16, 0.05);
     if (count >= 4 || isSpecial) {
-      playTone(root * 1.5, 'sine', 0.22, 0.22, 0.07);
-      playTone(root * 2, 'triangle', 0.26, 0.18, 0.11);
+      playTone(root * 1.5, 'triangle', 0.24, 0.18, 0.08);
+      playTone(root * 2, 'sine', 0.28, 0.15, 0.12);
     }
   },
-  allClear: () => [523, 659, 784, 1047, 1319].forEach((f, i) => playTone(f, 'triangle', 0.22, 0.2, i * 0.06)),
-  levelUp: () => [440, 554, 659, 880].forEach((f, i) => playTone(f, 'sine', 0.12, 0.16, i * 0.05)),
-  finish: () => [523, 659, 784, 1047].forEach((f, i) => playTone(f, 'triangle', 0.25, 0.22, i * 0.09)),
-  gameOver: () => [392, 349, 311, 247].forEach((f, i) => playTone(f, 'sawtooth', 0.24, 0.16, i * 0.15)),
-  badge: () => [784, 988, 1319].forEach((f, i) => playTone(f, 'sine', 0.16, 0.18, i * 0.06))
+  allClear: () => [523, 659, 784, 1047, 1319].forEach((f, i) => playTone(f, 'sine', 0.25, 0.18, i * 0.07)),
+  levelUp: () => [440, 554, 659, 880].forEach((f, i) => playTone(f, 'sine', 0.15, 0.14, i * 0.06)),
+  finish: () => [523, 659, 784, 1047].forEach((f, i) => playTone(f, 'sine', 0.26, 0.18, i * 0.09)),
+  gameOver: () => [440, 392, 349, 294].forEach((f, i) => playTone(f, 'triangle', 0.26, 0.14, i * 0.16)),
+  badge: () => [784, 988, 1319].forEach((f, i) => playTone(f, 'sine', 0.18, 0.16, i * 0.07))
 };
 
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, ensureAudio, { passive: true }));
@@ -1901,7 +2038,7 @@ document.querySelectorAll('.touch-btn').forEach(btn => {
   });
 });
 
-// ── Visual Effects (Particles, Trails, Popups, Shake) ───────────────────────
+// ── Visual Effects (Bubbles, Trails, Popups, Shake) ─────────────────────────
 function spawnLineParticles(row) {
   const visibleRow = row - BUFFER_ROWS;
   if (visibleRow < 0) return;
@@ -1913,11 +2050,12 @@ function spawnLineParticles(row) {
       particles.push({
         x: c * CELL + CELL / 2,
         y: visibleRow * CELL + CELL / 2,
-        vx: (Math.random() - 0.5) * 6.5,
-        vy: (Math.random() - 0.7) * 6,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: -Math.random() * 3.8 - 0.8,
         life: 1,
         color,
-        r: Math.random() * 2.8 + 1.2
+        r: Math.random() * 3.4 + 2,
+        isStar: Math.random() < 0.3
       });
     }
   }
@@ -1928,8 +2066,8 @@ function updateParticles() {
   for (const p of particles) {
     p.x += p.vx;
     p.y += p.vy;
-    p.vy += 0.16;
-    p.life -= 0.032;
+    p.vy += 0.06; // gentle floating seafoam gravity
+    p.life -= 0.026;
   }
 }
 
@@ -1941,7 +2079,7 @@ function spawnDropTrail(piece, startY, endY) {
       if (v) cells.push({ x: piece.x + c, yTop: startY + r - BUFFER_ROWS, yBot: endY + r - BUFFER_ROWS });
     });
   });
-  trails.push({ color, cells, alpha: 0.45 });
+  trails.push({ color, cells, alpha: 0.36 });
 }
 
 function updateTrails(dt) {
@@ -1982,27 +2120,67 @@ function updateDangerState() {
   boardContainer.classList.toggle('danger', danger && status === 'playing');
 }
 
-// ── Rendering ───────────────────────────────────────────────────────────────
+// ── Rendering (Hand-Drawn Watercolor & Ink Style) ──────────────────────────
+function drawRoundedRectPath(cctx, x, y, w, h, r) {
+  cctx.beginPath();
+  if (cctx.roundRect) {
+    cctx.roundRect(x, y, w, h, r);
+  } else {
+    cctx.moveTo(x + r, y);
+    cctx.lineTo(x + w - r, y);
+    cctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    cctx.lineTo(x + w, y + h - r);
+    cctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    cctx.lineTo(x + r, y + h);
+    cctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    cctx.lineTo(x, y + r);
+    cctx.quadraticCurveTo(x, y, x + r, y);
+    cctx.closePath();
+  }
+}
+
 function drawCell(cctx, x, y, type, alpha = 1, size = CELL) {
   if (!type) return;
-  const { fill, glow } = COLORS[type];
+  const { fill } = COLORS[type];
+  const ink = THEMES[themeIdx].ink;
   const px = x * size;
   const py = y * size;
-  const pad = size > 15 ? 2 : 1;
+  const pad = size > 15 ? 2 : 1.2;
+  const w = size - pad * 2;
+  const rad = size > 15 ? 5 : 3;
+
   cctx.save();
   cctx.globalAlpha = alpha;
-  cctx.shadowColor = glow;
-  cctx.shadowBlur = size > 15 ? 12 : 6;
-  const grad = cctx.createLinearGradient(px + pad, py + pad, px + size - pad, py + size - pad);
-  grad.addColorStop(0, fill + 'f0');
-  grad.addColorStop(1, fill + '85');
-  cctx.fillStyle = grad;
-  cctx.fillRect(px + pad, py + pad, size - pad * 2, size - pad * 2);
 
-  cctx.shadowBlur = 0;
-  cctx.globalAlpha = alpha * 0.42;
-  cctx.fillStyle = '#ffffff';
-  cctx.fillRect(px + pad + 2, py + pad + 2, Math.max(2, size - pad * 2 - 6), 3);
+  // Soft watercolor pastel fill
+  drawRoundedRectPath(cctx, px + pad, py + pad, w, w, rad);
+  cctx.fillStyle = fill;
+  cctx.fill();
+
+  // Soft cream inner top-left highlight wash
+  cctx.save();
+  cctx.clip();
+  cctx.globalAlpha = alpha * 0.38;
+  cctx.fillStyle = '#fffdf5';
+  cctx.fillRect(px + pad, py + pad, w, Math.max(3, w * 0.28));
+  cctx.restore();
+
+  // Cute tiny shine dot on full-size blocks
+  if (size > 15) {
+    cctx.globalAlpha = alpha * 0.72;
+    cctx.fillStyle = '#fffdf5';
+    cctx.beginPath();
+    cctx.arc(px + pad + 6, py + pad + 6, 2, 0, Math.PI * 2);
+    cctx.fill();
+  }
+
+  // Hand-drawn ink border
+  cctx.globalAlpha = alpha * 0.88;
+  cctx.strokeStyle = ink;
+  cctx.lineWidth = size > 15 ? 1.5 : 1.1;
+  drawRoundedRectPath(cctx, px + pad, py + pad, w, w, rad);
+  cctx.stroke();
+
   cctx.restore();
 }
 
@@ -2010,9 +2188,10 @@ function drawGhostPiece() {
   if (!current) return;
   const gy = ghostY();
   const { fill } = COLORS[current.type];
+  const ink = THEMES[themeIdx].ink;
   ctx.save();
-  ctx.strokeStyle = fill;
-  ctx.lineWidth = 1.6;
+  ctx.lineWidth = 1.4;
+  ctx.setLineDash([4, 3]);
   current.shape.forEach((row, r) => {
     row.forEach((v, c) => {
       if (!v) return;
@@ -2020,11 +2199,13 @@ function drawGhostPiece() {
       if (vy < 0) return;
       const px = (current.x + c) * CELL + 2.5;
       const py = vy * CELL + 2.5;
-      ctx.globalAlpha = 0.14;
+      drawRoundedRectPath(ctx, px, py, CELL - 5, CELL - 5, 5);
+      ctx.globalAlpha = 0.24;
       ctx.fillStyle = fill;
-      ctx.fillRect(px, py, CELL - 5, CELL - 5);
-      ctx.globalAlpha = 0.58;
-      ctx.strokeRect(px, py, CELL - 5, CELL - 5);
+      ctx.fill();
+      ctx.globalAlpha = 0.55;
+      ctx.strokeStyle = ink;
+      ctx.stroke();
     });
   });
   ctx.restore();
@@ -2038,11 +2219,11 @@ function drawTrails() {
       const y2 = (c.yBot + 1) * CELL;
       if (y2 <= y1) continue;
       const grad = ctx.createLinearGradient(0, y1, 0, y2);
-      grad.addColorStop(0, 'transparent');
+      grad.addColorStop(0, 'rgba(255, 253, 245, 0)');
       grad.addColorStop(1, t.color);
       ctx.globalAlpha = t.alpha;
       ctx.fillStyle = grad;
-      ctx.fillRect(c.x * CELL + 3, y1, CELL - 6, y2 - y1);
+      ctx.fillRect(c.x * CELL + 4, y1, CELL - 8, y2 - y1);
     }
     ctx.restore();
   }
@@ -2067,13 +2248,18 @@ function drawCenteredMiniPiece(mctx, type, cx, cy, cellSize) {
 function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Subtle grid cells
+  // Subtle hand-drawn grid cells
+  const ink = THEMES[themeIdx].ink;
+  ctx.save();
+  ctx.strokeStyle = ink;
+  ctx.globalAlpha = 0.08;
+  ctx.lineWidth = 1;
   for (let r = 0; r < VISIBLE_ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.022)';
-      ctx.fillRect(c * CELL + 1, r * CELL + 1, CELL - 2, CELL - 2);
+      ctx.strokeRect(c * CELL + 1.5, r * CELL + 1.5, CELL - 3, CELL - 3);
     }
   }
+  ctx.restore();
 
   drawTrails();
 
@@ -2108,16 +2294,17 @@ function render() {
     lockBarTrack.classList.remove('active');
   }
 
-  // Particles
+  // Seafoam bubble & star particles
   for (const p of particles) {
     ctx.save();
     ctx.globalAlpha = p.life;
-    ctx.shadowColor = p.color;
-    ctx.shadowBlur = 8;
-    ctx.fillStyle = p.color;
+    ctx.fillStyle = p.isStar ? '#fffdf5' : p.color;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -2568,8 +2755,15 @@ function setTheme(idx) {
   const t = THEMES[themeIdx];
   Object.entries(t.pieces).forEach(([k, v]) => { COLORS[k] = { fill: v, glow: v }; });
   document.querySelectorAll('.theme-btn').forEach((b, i) => b.classList.toggle('active', i === themeIdx));
-  document.documentElement.style.setProperty('--glow-cyan', t.accent);
-  document.documentElement.style.setProperty('--glow-pink', t.accent2);
+  const root = document.documentElement.style;
+  root.setProperty('--bg-top', t.bgTop);
+  root.setProperty('--bg-bot', t.bgBot);
+  root.setProperty('--panel', t.panel);
+  root.setProperty('--board-bg', t.boardBg);
+  root.setProperty('--ink', t.ink);
+  root.setProperty('--ink-soft', t.inkSoft);
+  root.setProperty('--accent', t.accent);
+  root.setProperty('--accent2', t.accent2);
   localStorage.setItem('nexris_theme', String(themeIdx));
   render();
 }

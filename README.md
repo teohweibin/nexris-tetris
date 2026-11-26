@@ -1,6 +1,6 @@
-# NEXRIS — Cyberpunk Block Arena
+# NEXRIS — Resonance of the Blocks
 
-> A sleek, single-file TETR.IO-inspired cyberpunk block-puzzle arena built with pure HTML, CSS, Canvas, and the Web Audio API.
+> A cozy, hand-drawn watercolor & ink block-puzzle arena inspired by coastal indie aesthetics and modern competitive Tetris, built with pure HTML, CSS, Canvas, and the Web Audio API.
 
 🎮 **Play it live:** [https://teohweibin.github.io/nexris-tetris/](https://teohweibin.github.io/nexris-tetris/)
 
@@ -28,9 +28,9 @@
 - **12 Unlockable Badges** — Achievements such as *Spin Doctor*, *Overdrive*, *Chain Reaction*, *Clean Slate*, and *Cyber Runner* with live unlock toasts.
 
 ### ✨ Visual Juice & Audio
-- **TETR.IO-Style Board Juice** — Hard-drop laser trails, directional board impact nudges, stack danger warning pulse, floating score popups, and theme-matched line-clear particles.
-- **5 Color Themes** — Switch anytime in the top-right bar (*Cyberpunk*, *Retro*, *Ocean*, *Synthwave*, *Matrix*).
-- **Dynamic Web Audio Synth** — Real-time synthesized SFX with combo-pitched clear chimes, countdown beeps, mute toggle, and volume slider.
+- **Hand-Drawn Watercolor Aesthetic** — Seafoam ocean backdrop with drifting ink waves, coastal lighthouse & sandy cove illustration, cream parchment panels, pill buttons, pastel inked blocks, hard-drop trails, and floating seafoam bubble particles.
+- **5 Watercolor Palettes** — Switch anytime in the top-right bar (*Seafoam Cove*, *Sunset Lighthouse*, *Matcha Meadow*, *Starry Tide*, *Sakura Harbor*).
+- **Cozy Web Audio Synth** — Soft marimba/chime sound effects with combo-pitched clear harmonies, countdown chimes, mute toggle, and volume slider.
 - **Touch Controls** — Responsive on-screen touch pad on mobile and coarse-pointer devices.
 
 ---
